@@ -43,8 +43,10 @@ Crash drill (a fresh stack, or run `docker compose down -v` first):
     CRASH_ONCE=1 docker compose up -d --build
     docker compose exec api npm test     # worker dies once, restarts, tests still pass
 
-## Where AI's usual code is weak
-A common AI suggestion is "newest timestamp wins". A till with a fast clock then overwrites the owner's correction. Reproduce:
+## Where AI's code was weak
+While removing comments, the AI also deleted the end of a SQL query in `src/store.js`. The API and worker failed at startup with a syntax error. Re-running the tests exposed it; the line was restored and the tests, load test and crash drill passed again.
+
+A second risk: a common AI suggestion is "newest timestamp wins". A till with a fast clock then overwrites the owner's correction. Reproduce:
 
     docker compose exec -T postgres psql -U app -d sales < demo/weak_timestamp.sql
 
