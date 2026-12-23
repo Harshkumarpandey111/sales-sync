@@ -44,7 +44,7 @@ Crash drill (a fresh stack, or run `docker compose down -v` first):
     docker compose exec api npm test     # worker dies once, restarts, tests still pass
 
 ## Where AI's code was weak
-While removing comments, the AI also deleted the end of a SQL query in `src/store.js`. The API and worker failed at startup with a syntax error. Re-running the tests exposed it; the line was restored and the tests, load test and crash drill passed again.
+During a cleanup edit, the AI cut off the end of a SQL query in `src/store.js`, so the API and worker failed to start. Re-running the tests exposed it. The line was restored and all tests passed again.
 
 A second risk: a common AI suggestion is "newest timestamp wins". A till with a fast clock then overwrites the owner's correction. Reproduce:
 
